@@ -47,7 +47,18 @@ The load is measured through the INA219's shunt (VIN+ from your power source, VI
 
 > ⚠️ **Button hardware note:** GPIO1 (TX) is actively driven HIGH by the boot ROM during reset — holding the Mode button at power-on shorts a driven output to GND. A ~470 Ω series resistor on each button protects the pins.
 
-> ⚠️ **No serial:** GPIO1/3 are the UART pins, repurposed as buttons. The firmware never calls `Serial.begin()`, and you can't use a serial monitor at runtime. The boot ROM still prints at **74880 baud** on reset, which is handy for diagnosing boot problems.
+> ⚠️ **No serial (ESP-01):** GPIO1/3 are the UART pins, repurposed as buttons. The firmware never calls `Serial.begin()`, and you can't use a serial monitor at runtime. The boot ROM still prints at **74880 baud** on reset, which is handy for diagnosing boot problems. (Not an issue on the ESP32 targets — their buttons are on ordinary GPIOs.)
+
+### Pins on ESP32 targets
+
+The firmware also builds for classic ESP32 and ESP32-C3 (pin maps in `config.h`):
+
+| Signal | ESP-01 | ESP32 | ESP32-C3 |
+|---|---|---|---|
+| SDA | GPIO0 | GPIO21 | GPIO4 |
+| SCL | GPIO2 | GPIO22 | GPIO5 |
+| Mode button | GPIO1 | GPIO32 | GPIO6 |
+| Set button | GPIO3 | GPIO33 | GPIO7 |
 
 ## Using it
 
@@ -69,8 +80,10 @@ If the OLED shows **`!! SENSOR ERROR !!`**, the INA219 isn't answering at `0x40`
 ### PlatformIO (primary)
 
 ```sh
-pio run -t upload            # 1 MB ESP-01/ESP-01S (default)
-pio run -e esp01_512k -t upload   # old 512 KB ESP-01
+pio run -t upload                  # 1 MB ESP-01/ESP-01S (default)
+pio run -e esp01_512k -t upload    # old 512 KB ESP-01
+pio run -e esp32 -t upload         # classic ESP32 devkit
+pio run -e esp32c3 -t upload       # ESP32-C3 devkit
 ```
 
 Library versions are pinned in `platformio.ini` to the exact versions verified on hardware (Adafruit SSD1306 2.5.17, GFX 1.12.6, INA219 1.2.3).

@@ -55,16 +55,35 @@
 //  CONFIGURABLE SETTINGS
 // ============================================================
 
-// I²C bus
-#define PIN_SDA                 0
-#define PIN_SCL                 2
-
-// Buttons (active-low, internal pull-up)
+// ── Pin assignment per target ────────────────────────────────
+// I²C bus (shared by INA219 + OLED) and the two active-low buttons
+// (internal pull-ups are used on every target).
+#if defined(ESP8266)
+// ESP-01: I²C on GPIO0/2, buttons on the UART pins.
 // ⚠ GPIO1 (TX) is actively driven HIGH by the boot ROM during reset, so
 //   holding the Mode button at power-on shorts a driven output to GND.
 //   A ~470 Ω series resistor on each button protects the pins.
+// ⚠ Do NOT call Serial.begin() on this target — GPIO1/3 are buttons.
+#define PIN_SDA                 0
+#define PIN_SCL                 2
 #define PIN_BTN_MODE            1           // GPIO1 (TX)
 #define PIN_BTN_SET             3           // GPIO3 (RX)
+#elif defined(CONFIG_IDF_TARGET_ESP32C3)
+// ESP32-C3: plain GPIOs, clear of the strapping pins (2, 8, 9).
+#define PIN_SDA                 4
+#define PIN_SCL                 5
+#define PIN_BTN_MODE            6
+#define PIN_BTN_SET             7
+#elif defined(ESP32)
+// Classic ESP32: standard I²C pins; 32/33 have internal pull-ups and
+// are not strapping pins.
+#define PIN_SDA                 21
+#define PIN_SCL                 22
+#define PIN_BTN_MODE            32
+#define PIN_BTN_SET             33
+#else
+#error "Unsupported target - add a pin map here in config.h"
+#endif
 
 // OLED
 #define OLED_ADDR               0x3C
@@ -134,7 +153,11 @@
 //  INCLUDES
 // ============================================================
 #include <Wire.h>
+#ifdef ESP8266
 #include <ESP8266WiFi.h>
+#else
+#include <WiFi.h>
+#endif
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Adafruit_INA219.h>
@@ -266,7 +289,9 @@ void settingsLoad();
 // ============================================================
 void setup() {
     WiFi.mode(WIFI_OFF);
-    WiFi.forceSleepBegin();
+#ifdef ESP8266
+    WiFi.forceSleepBegin();   // ESP8266-only API; WIFI_OFF suffices on ESP32
+#endif
     delay(1);
 
     Wire.begin(PIN_SDA, PIN_SCL);

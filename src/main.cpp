@@ -47,7 +47,11 @@
 
 #include <Arduino.h>
 #include <Wire.h>
+#ifdef ESP8266
 #include <ESP8266WiFi.h>
+#else
+#include <WiFi.h>
+#endif
 #include <EEPROM.h>
 
 #include "globals.h"
@@ -62,7 +66,9 @@
 // ============================================================
 void setup() {
     WiFi.mode(WIFI_OFF);
-    WiFi.forceSleepBegin();
+#ifdef ESP8266
+    WiFi.forceSleepBegin();   // ESP8266-only API; WIFI_OFF suffices on ESP32
+#endif
     delay(1);
 
     Wire.begin(PIN_SDA, PIN_SCL);
