@@ -1,5 +1,7 @@
 # ESP-01 Power Meter + Mini Oscilloscope
 
+> 🤖 **This project was made entirely by [Claude](https://claude.com/claude-code)** — firmware, architecture, PlatformIO port, code review and bug fixes, and this documentation were all written by Anthropic's Claude, with hardware testing done by a human.
+
 A pocket-size DC power meter and multi-signal mini oscilloscope built on an ESP8266 **ESP-01**, an **INA219** current/power sensor, and a **SSD1306 128×64 OLED** — all sharing one I²C bus and driven by just two push buttons.
 
 **Signals:** Current (mA) · Voltage (V) · Power (mW) · accumulated Energy (mWh)
