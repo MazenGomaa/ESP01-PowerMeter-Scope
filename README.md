@@ -6,6 +6,16 @@ A pocket-size DC power meter and multi-signal mini oscilloscope built on an ESP8
 
 **Signals:** Current (mA) · Voltage (V) · Power (mW) · accumulated Energy (mWh)
 
+## Project status: complete (closed 2026-12-04)
+
+| Target | Status |
+|---|---|
+| ESP-01 1 MB (`esp01_1m`, default) | Builds cleanly and verified working on real hardware. RAM 36.0 % (29.5 KB), flash 37.7 % (287 KB). |
+| ESP-01 512 KB (`esp01_512k`) | Same code as above; not built or tested separately. |
+| ESP32 (`esp32`) / ESP32-C3 (`esp32c3`) | Pin maps and build envs exist, but they have **not** been compiled or tested on hardware. |
+
+No further development is planned. Issues and pull requests are still welcome.
+
 ## Features
 
 - **Data mode** — live voltage, current, power, and accumulated energy, with flashing over-voltage / over-current warnings per range
@@ -88,9 +98,11 @@ pio run -e esp32c3 -t upload       # ESP32-C3 devkit
 
 Library versions are pinned in `platformio.ini` to the exact versions verified on hardware (Adafruit SSD1306 2.5.17, GFX 1.12.6, INA219 1.2.3).
 
+Opening the folder in VS Code offers the recommended extensions (PlatformIO IDE, pioarduino IDE, ESP exception decoder) from `.vscode/extensions.json`.
+
 ### Arduino IDE (alternative)
 
-Open `ESP01_PowerMeter_Scope/ESP01_PowerMeter_Scope.ino` — a self-contained single-file variant of the same code, kept in sync manually. Board **Generic ESP8266 Module**, install the three Adafruit libraries above.
+Open `ESP01_PowerMeter_Scope/ESP01_PowerMeter_Scope.ino` — a self-contained single-file variant of the same code, kept in sync manually. Board **Generic ESP8266 Module** (verified with ESP8266 core 3.1.2), Flash Mode **DOUT**, and install the three Adafruit libraries above at the same versions.
 
 ### ESP-01 flashing notes
 
