@@ -3,3 +3,17 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Dev files: local-only nested repo, never pushed
+dev/
+/CLAUDE.md
+.claude/
+
+# Build outputs and caches
+build/
+__pycache__/
+*.pyc
+
+# Secrets (keep a committed *.example with placeholders if ever needed)
+.env
+secrets.h
