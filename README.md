@@ -127,3 +127,7 @@ src/main.cpp        setup() + non-blocking main loop
 Everything is tunable from `config.h`: pins, I²C addresses, debounce/long-press timing, auto-range thresholds, refresh rates, auto-scale floors, and the EEPROM layout. Set `ENABLE_ENERGY_LOGGING 0` to strip energy persistence entirely.
 
 EEPROM map (14 bytes): energy `double` at 0–7, magic `0xBE` at 8; settings (mode, range, scope config, scope signal) at 9–12, magic `0xA7` at 13. Energy is written hourly; settings on every button press.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
